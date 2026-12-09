@@ -77,6 +77,7 @@ export const projects = [
       { name: "AWS S3", color: "text-[#f1f5f9]" }
     ],
     source_code_link: "https://github.com/AgamPandey133/FileMate",
+    deploy_link: "https://filemate-1.onrender.com",
   },
   {
     name: "RepoLens",
@@ -88,16 +89,18 @@ export const projects = [
       { name: "pgvector", color: "text-[#f1f5f9]" }
     ],
     source_code_link: "https://github.com/AgamPandey133/RepoLens",
+    deploy_link: "https://repolens-ly5c.onrender.com/",
   },
   {
-    name: "SuperPower Copy & Translate",
-    description: "Production-grade utility for real-time text recognition and translation. Leverages ML models for processing and seamless screen capture and interaction.",
+    name: "JobSniper",
+    description: "Autonomous job intelligence and auto-apply platform featuring a multi-source crawler (LinkedIn & 50+ ATS boards), hybrid semantic matching with Gemini embeddings and LLM judging, and Playwright form automation across Greenhouse, Lever, and Ashby with anti-bot safety.",
     tags: [
-      { name: "Kotlin", color: "text-[#00d4ff]" },
-      { name: "ML Kit", color: "text-[#7c3aed]" },
-      { name: "Native APIs", color: "text-[#a855f7]" }
+      { name: "Next.js 16", color: "text-[#00d4ff]" },
+      { name: "PostgreSQL", color: "text-[#7c3aed]" },
+      { name: "Playwright", color: "text-[#a855f7]" },
+      { name: "BullMQ", color: "text-[#f1f5f9]" }
     ],
-    source_code_link: "https://github.com/AgamPandey133/SuperPower_Copy_N_translate",
+    source_code_link: "https://github.com/AgamPandey133/jobApply",
   }
 ];
 
@@ -144,7 +147,7 @@ export const terminalData = {
   skills: `Languages: C, C++, JavaScript, XML, SQL, HTML/CSS\nFrameworks: React, Node, Express, WebRTC, TailwindCSS\nAI & Cloud: RAG, Gemini API, AWS S3, Redis`,
   experience: `Frontend Developer Intern @ Uzence Design Studio (Feb 2026-March 2026)\n- Built 8+ production UI elements in React/TS\n- Created Storybook docs cutting effort by 35%\n- Ensured WCAG 2.1 AA compliance`,
   education: `B.Tech IT @ IIIT Una (2023-Present) | CGPA: 7.41`,
-  projects: `1. Teachmate: WebRTC + AI Tutor with RAG\n2. Repolens: Next.js + PostgreSQL Hybrid RAG\n3. FileMate: Full-stack file manager + Redis queue\n4. SuperPower: OCR & Translation Utility`,
+  projects: `1. Teachmate: WebRTC + AI Tutor with RAG\n2. Repolens: Next.js + PostgreSQL Hybrid RAG\n3. FileMate: Full-stack file manager + Redis queue\n4. JobSniper: Autonomous Job Crawler & AI Auto-Apply`,
   achievements: `Competitive Programming:\n- CodeChef: 1501\n- Codeforces: 1421\n- LeetCode: 800+ problems solved`,
   contact: `Email: pandeyagam03@gmail.com\nPhone: +91-8718909049\nLinkedIn: in/agam-pandey03\nGitHub: AgamPandey133`,
 };
