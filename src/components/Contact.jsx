@@ -2,25 +2,39 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { styles } from '../styles';
 import { contactInfo } from '../constants';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaCopy, FaCheck } from 'react-icons/fa';
 
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard permission is unavailable
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });
+    if (status) setStatus(null);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
-      alert("Please fill in all fields.");
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus({ type: 'error', message: 'Please fill in all fields.' });
       return;
     }
 
     setLoading(true);
+    setStatus(null);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -39,14 +53,14 @@ const Contact = () => {
 
       const result = await response.json();
       if (result.success) {
-        alert('Thank you! Your message has been sent successfully.');
+        setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
         setForm({ name: '', email: '', message: '' });
       } else {
-        alert('Something went wrong. Please try again.');
+        setStatus({ type: 'error', message: 'Something went wrong. Please try again.' });
       }
     } catch (error) {
       console.error(error);
-      alert('An error occurred. Please try again later.');
+      setStatus({ type: 'error', message: 'An error occurred. Please try again later.' });
     } finally {
       setLoading(false);
     }
@@ -79,9 +93,21 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-sm text-muted font-medium uppercase tracking-wider">Email</p>
-                <a href={`mailto:${contactInfo.email}`} className="text-text-primary hover:text-accent-cyan font-medium transition-colors">
-                  {contactInfo.email}
-                </a>
+                <div className="flex items-center gap-2.5">
+                  <a href={`mailto:${contactInfo.email}`} className="text-text-primary hover:text-accent-cyan font-medium transition-colors">
+                    {contactInfo.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    title={copied ? "Copied!" : "Copy email"}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-white/5 border border-white/10 text-muted hover:text-accent-cyan hover:border-accent-cyan/40 transition-colors"
+                  >
+                    {copied ? <FaCheck size={11} className="text-emerald-400" /> : <FaCopy size={11} />}
+                    <span>{copied ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -107,10 +133,10 @@ const Contact = () => {
           </div>
 
           <div className="flex gap-4 mt-4">
-            <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass flex justify-center items-center text-text-primary hover:text-accent-cyan hover:border-accent-cyan/50 transition-all">
+            <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="w-10 h-10 rounded-full glass flex justify-center items-center text-text-primary hover:text-accent-cyan hover:border-accent-cyan/50 transition-all">
               <FaLinkedin size={20} />
             </a>
-            <a href={contactInfo.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass flex justify-center items-center text-text-primary hover:text-accent-cyan hover:border-accent-cyan/50 transition-all">
+            <a href={contactInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="w-10 h-10 rounded-full glass flex justify-center items-center text-text-primary hover:text-accent-cyan hover:border-accent-cyan/50 transition-all">
               <FaGithub size={20} />
             </a>
           </div>
@@ -158,6 +184,19 @@ const Contact = () => {
                 className="form-input resize-none"
               />
             </label>
+
+            {status && (
+              <div
+                role="status"
+                className={`px-4 py-3 rounded-xl text-sm font-medium border ${
+                  status.type === 'success'
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                    : 'bg-red-500/10 border-red-500/30 text-red-300'
+                }`}
+              >
+                {status.message}
+              </div>
+            )}
 
             <button
               type="submit"

@@ -2,6 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { styles } from '../styles';
 import { education, codingProfiles } from '../constants';
+import { SiLeetcode, SiCodechef, SiCodeforces } from 'react-icons/si';
+
+const profileIcons = {
+  LeetCode: <SiLeetcode className="w-5 h-5 text-[#FFA116]" />,
+  CodeChef: <SiCodechef className="w-5 h-5 text-[#5B4638]" />,
+  Codeforces: <SiCodeforces className="w-5 h-5 text-[#1F8ACB]" />,
+};
 
 const About = () => {
   return (
@@ -50,7 +57,9 @@ const About = () => {
                 transition={{ duration: 0.3, delay: 0.2 + (i * 0.1) }}
               >
                 <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center p-1">
-                  <img src={profile.icon} alt={profile.name} className="w-full h-full object-contain" />
+                  {profileIcons[profile.name] || (
+                    <img src={profile.icon} alt={profile.name} loading="lazy" className="w-full h-full object-contain" />
+                  )}
                 </div>
                 <div>
                   <p className="text-white font-semibold text-sm">{profile.name}</p>
