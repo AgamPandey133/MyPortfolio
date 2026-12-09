@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { styles } from '../styles';
+import { codingProfiles } from '../constants';
 
 // Custom hook for animated counter
 const useCounter = (end, duration = 2000, start = 0) => {
@@ -69,28 +70,17 @@ const Achievements = () => {
       </motion.div>
 
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <StatItem 
-          end={1459} 
-          platform="CodeChef" 
-          label="Max Rating" 
-          link="https://www.codechef.com/users/agampandey11"
-          delay={0.1}
-        />
-        <StatItem 
-          end={1326} 
-          platform="Codeforces" 
-          label="Max Rating" 
-          link="https://codeforces.com/profile/pandeyagam03"
-          delay={0.2}
-        />
-        <StatItem 
-          end={700} 
-          suffix="+" 
-          platform="LeetCode" 
-          label="Problems Solved" 
-          link="https://leetcode.com/u/Agam_Pandey/"
-          delay={0.3}
-        />
+        {codingProfiles.map((profile, index) => (
+          <StatItem
+            key={profile.name}
+            end={profile.value}
+            suffix={profile.suffix}
+            platform={profile.name}
+            label={profile.label}
+            link={profile.url}
+            delay={(index + 1) * 0.1}
+          />
+        ))}
       </div>
     </section>
   );

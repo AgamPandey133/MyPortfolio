@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { navLinks } from '../constants';
+import { navLinks, resumeLinks } from '../constants';
 
 const Navbar = () => {
   const [active, setActive] = useState("");
@@ -59,6 +59,14 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+          <a
+            href={resumeLinks.view}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-1.5 rounded-full text-sm font-medium border border-accent-cyan/40 text-accent-cyan bg-accent-cyan/10 hover:bg-accent-cyan/20 transition-colors"
+          >
+            Resume
+          </a>
         </div>
 
         {/* Mobile Navigation */}
@@ -97,6 +105,17 @@ const Navbar = () => {
                       <a href={`#${nav.id}`} className="block w-full">{nav.title}</a>
                     </li>
                   ))}
+                  <li className="w-full pt-2 border-t border-white/10">
+                    <a
+                      href={resumeLinks.view}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setToggle(false)}
+                      className="inline-flex items-center justify-center w-full px-4 py-2 rounded-xl text-[15px] font-medium border border-accent-cyan/40 text-accent-cyan bg-accent-cyan/10 hover:bg-accent-cyan/20 transition-colors"
+                    >
+                      Resume
+                    </a>
+                  </li>
                 </ul>
               </motion.div>
             )}

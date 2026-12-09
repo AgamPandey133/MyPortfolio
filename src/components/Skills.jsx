@@ -12,10 +12,12 @@ const Skills = () => {
       </motion.div>
 
       <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        {Object.entries(skillsData).map(([category, skills], index) => (
+        {Object.entries(skillsData).map(([category, skills], index, entries) => {
+          const isOddLast = entries.length % 2 === 1 && index === entries.length - 1;
+          return (
           <motion.div
             key={category}
-            className="glass p-6 sm:p-8 rounded-2xl border border-white/5 relative overflow-hidden group"
+            className={`glass p-6 sm:p-8 rounded-2xl border border-white/5 relative overflow-hidden group ${isOddLast ? 'md:col-span-2' : ''}`}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -37,7 +39,8 @@ const Skills = () => {
               ))}
             </div>
           </motion.div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

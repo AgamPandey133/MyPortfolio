@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { styles } from '../styles';
-import profileImg from '../assets/profile.png';
+import { resumeLinks } from '../constants';
+import { FaFileAlt, FaDownload } from 'react-icons/fa';
+import profileImg from '../assets/profile.webp';
 
 const TypewriterText = ({ texts }) => {
   const [textIndex, setTextIndex] = useState(0);
@@ -10,6 +12,7 @@ const TypewriterText = ({ texts }) => {
 
   useEffect(() => {
     let timer;
+    let pauseTimer;
     const currentText = texts[textIndex];
     
     if (isDeleting) {
@@ -24,12 +27,15 @@ const TypewriterText = ({ texts }) => {
       timer = setTimeout(() => {
         setDisplayText(currentText.substring(0, displayText.length + 1));
         if (displayText.length === currentText.length) {
-          setTimeout(() => setIsDeleting(true), 2000); // Pause before delete
+          pauseTimer = setTimeout(() => setIsDeleting(true), 2000); // Pause before delete
         }
       }, 100); // Type speed
     }
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(pauseTimer);
+    };
   }, [displayText, isDeleting, textIndex, texts]);
 
   return (
@@ -80,6 +86,27 @@ const Hero = () => {
             <a href="#contact" className="btn-outline">
               Contact Me
             </a>
+            <div className="inline-flex items-center rounded-xl border border-accent-cyan/40 bg-accent-cyan/10 overflow-hidden">
+              <a
+                href={resumeLinks.view}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-accent-cyan hover:bg-accent-cyan/20 transition-colors"
+              >
+                <FaFileAlt size={14} />
+                <span>View Resume</span>
+              </a>
+              <a
+                href={resumeLinks.download}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Download Resume PDF"
+                aria-label="Download Resume"
+                className="inline-flex items-center justify-center px-3.5 py-3 border-l border-accent-cyan/30 text-accent-cyan hover:bg-accent-cyan/20 transition-colors"
+              >
+                <FaDownload size={14} />
+              </a>
+            </div>
           </motion.div>
         </div>
 

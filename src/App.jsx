@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -7,8 +8,9 @@ import Works from './components/Works';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
-import Terminal from './components/Terminal';
-import VoiceAssistant from './components/VoiceAssistant';
+
+const Terminal = lazy(() => import('./components/Terminal'));
+const VoiceAssistant = lazy(() => import('./components/VoiceAssistant'));
 
 const App = () => {
   return (
@@ -40,8 +42,10 @@ const App = () => {
           <Contact />
         </main>
 
-        <Terminal />
-        <VoiceAssistant />
+        <Suspense fallback={null}>
+          <Terminal />
+          <VoiceAssistant />
+        </Suspense>
       </div>
     </BrowserRouter>
   );

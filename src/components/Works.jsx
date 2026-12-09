@@ -15,29 +15,30 @@ const ProjectCard = ({ index, name, description, tags, source_code_link, deploy_
     >
       <div className='p-6 flex flex-col h-full'>
         {/* Header: Title and Links */}
-        <div className='flex justify-between items-start mb-4'>
+        <div className='flex justify-between items-start gap-3 mb-4'>
           <h3 className='text-text-primary font-bold text-[22px]'>{name}</h3>
-          <div className='flex gap-3'>
-            {source_code_link && (
-              <a 
-                href={source_code_link} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted hover:text-accent-cyan transition-colors"
-                aria-label="GitHub Repository"
-              >
-                <FaGithub size={20} />
-              </a>
-            )}
+          <div className='flex items-center gap-2.5 shrink-0'>
             {deploy_link && (
               <a 
                 href={deploy_link} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-muted hover:text-accent-violet transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/30 hover:bg-accent-cyan/20 transition-colors"
                 aria-label="Live Demo"
               >
-                <FaExternalLinkAlt size={18} />
+                <span>Live Demo</span>
+                <FaExternalLinkAlt size={11} />
+              </a>
+            )}
+            {source_code_link && (
+              <a 
+                href={source_code_link} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-1.5 rounded-full text-muted hover:text-accent-cyan hover:bg-white/5 transition-colors"
+                aria-label="GitHub Repository"
+              >
+                <FaGithub size={20} />
               </a>
             )}
           </div>

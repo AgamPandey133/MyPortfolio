@@ -127,24 +127,38 @@ export const skillsData = {
 
 export const codingProfiles = [
   {
-    name: "LeetCode",
-    url: "https://leetcode.com/AgamPandey133",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png",
-    stat: "800+ Problems"
-  },
-  {
     name: "CodeChef",
     url: "https://www.codechef.com/users/AgamPandey133",
     icon: "https://cdn.iconscout.com/icon/free/png-256/free-codechef-3628695-3030030.png",
-    stat: "Rating 1501"
+    stat: "Rating 1501",
+    value: 1501,
+    suffix: "",
+    label: "Max Rating"
   },
   {
     name: "Codeforces",
     url: "https://codeforces.com/profile/AgamPandey133",
     icon: "https://cdn.iconscout.com/icon/free/png-256/free-code-forces-3628695-3029920.png",
-    stat: "Rating 1421"
+    stat: "Rating 1421",
+    value: 1421,
+    suffix: "",
+    label: "Max Rating"
+  },
+  {
+    name: "LeetCode",
+    url: "https://leetcode.com/AgamPandey133",
+    icon: "https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png",
+    stat: "800+ Problems",
+    value: 800,
+    suffix: "+",
+    label: "Problems Solved"
   }
 ];
+
+export const resumeLinks = {
+  view: "https://drive.google.com/file/d/1YNS_wwXiMrwk-WpRoYNYakSZA2oY3Hch/view?usp=sharing",
+  download: "https://drive.google.com/uc?export=download&id=1YNS_wwXiMrwk-WpRoYNYakSZA2oY3Hch"
+};
 
 export const contactInfo = {
   email: "pandeyagam03@gmail.com",
