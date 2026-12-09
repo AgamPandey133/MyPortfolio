@@ -105,11 +105,13 @@ export const projects = [
 ];
 
 export const skillsData = {
-  "Languages": ["C", "C++", "JavaScript", "XML", "SQL", "HTML/CSS"],
-  "Frameworks": ["React.js", "Node.js", "Express.js", "Socket.IO", "WebRTC", "TailwindCSS", "Redux"],
-  "AI & Cloud": ["Generative AI", "RAG Pipelines", "Vector Embeddings", "Gemini API", "AWS S3", "Redis"],
-  "Databases": ["MongoDB", "SQLite", "Room Database", "Firebase Realtime Database"],
-  "Developer Tools": ["Git", "GitHub", "VS Code", "Postman", "Vercel"]
+  "Languages": ["C++", "Python", "JavaScript", "TypeScript", "SQL", "HTML/CSS"],
+  "Frontend": ["React.js (React 19)", "Next.js", "Storybook", "WebSockets", "Socket.IO", "WebRTC"],
+  "Backend & APIs": ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "OAuth", "RBAC", "Webhooks", "BullMQ", "Prisma ORM"],
+  "Databases": ["PostgreSQL / Supabase", "MongoDB", "Redis", "SQLite", "Firebase", "pgvector", "Pinecone"],
+  "GenAI & LLMs": ["RAG", "Hybrid Retrieval (BM25 + Vector)", "Semantic Search", "Agentic Workflows", "LLM Fine-tuning & Evaluation", "LangChain", "Ollama", "Gemini API"],
+  "Cloud & Tools": ["AWS (S3)", "Cloudinary", "Vercel", "Git", "Postman"],
+  "CS Fundamentals": ["DSA", "OOP", "Operating Systems", "DBMS", "Computer Networks"]
 };
 
 export const codingProfiles = [
@@ -144,7 +146,7 @@ export const contactInfo = {
 // AI Terminal Data
 export const terminalData = {
   about: "I'm Agam Pandey, a Software Developer passionate about building scalable, production-grade web applications powered by modern technologies and Generative AI.",
-  skills: `Languages: C, C++, JavaScript, XML, SQL, HTML/CSS\nFrameworks: React, Node, Express, WebRTC, TailwindCSS\nAI & Cloud: RAG, Gemini API, AWS S3, Redis`,
+  skills: `Languages: C++, Python, JavaScript, TypeScript, SQL, HTML/CSS\nFrontend: React.js (React 19), Next.js, Storybook, WebSockets, Socket.IO, WebRTC\nBackend & APIs: Node.js, Express.js, FastAPI, REST APIs, JWT, OAuth, RBAC, Webhooks, BullMQ, Prisma ORM\nDatabases: PostgreSQL / Supabase, MongoDB, Redis, SQLite, Firebase, pgvector, Pinecone\nGenAI & LLMs: RAG, Hybrid Retrieval (BM25 + Vector), Semantic Search, Agentic Workflows, LLM Fine-tuning & Evaluation, LangChain, Ollama, Gemini API\nCloud & Tools: AWS (S3), Cloudinary, Vercel, Git, Postman\nCS Fundamentals: DSA, OOP, Operating Systems, DBMS, Computer Networks`,
   experience: `Frontend Developer Intern @ Uzence Design Studio (Feb 2026-March 2026)\n- Built 8+ production UI elements in React/TS\n- Created Storybook docs cutting effort by 35%\n- Ensured WCAG 2.1 AA compliance`,
   education: `B.Tech IT @ IIIT Una (2023-Present) | CGPA: 7.41`,
   projects: `1. Teachmate: WebRTC + AI Tutor with RAG\n2. Repolens: Next.js + PostgreSQL Hybrid RAG\n3. FileMate: Full-stack file manager + Redis queue\n4. JobSniper: Autonomous Job Crawler & AI Auto-Apply`,
