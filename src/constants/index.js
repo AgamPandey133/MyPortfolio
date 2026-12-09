@@ -51,6 +51,17 @@ export const experience = [
       "Translated Figma prototypes into WCAG 2.1 AA-compliant markup with pixel-perfect fidelity, reducing QA revision cycles by 25% through proactive accessibility audits and cross-browser testing."
     ],
     badges: ["React", "TypeScript", "Storybook", "Figma"]
+  },
+  {
+    title: "Machine Learning Intern",
+    company_name: "Planto.ai (Remote)",
+    date: "May 2025 — Sep 2025",
+    points: [
+      "Developed an LLM-powered VS Code coding assistant using LangChain, Ollama, and FastAPI, enabling context-aware code generation and codebase question answering.",
+      "Built a Pinecone-backed RAG pipeline to retrieve relevant codebase context, experimenting with 4+ retrieval configurations and testing response relevance across 100+ queries.",
+      "Contributed to LLM fine-tuning experiments by testing model configurations and evaluating their impact on code generation quality and response relevance."
+    ],
+    badges: ["LangChain", "Ollama", "FastAPI", "Pinecone", "RAG"]
   }
 ];
 
@@ -147,7 +158,7 @@ export const contactInfo = {
 export const terminalData = {
   about: "I'm Agam Pandey, a Software Developer passionate about building scalable, production-grade web applications powered by modern technologies and Generative AI.",
   skills: `Languages: C++, Python, JavaScript, TypeScript, SQL, HTML/CSS\nFrontend: React.js (React 19), Next.js, Storybook, WebSockets, Socket.IO, WebRTC\nBackend & APIs: Node.js, Express.js, FastAPI, REST APIs, JWT, OAuth, RBAC, Webhooks, BullMQ, Prisma ORM\nDatabases: PostgreSQL / Supabase, MongoDB, Redis, SQLite, Firebase, pgvector, Pinecone\nGenAI & LLMs: RAG, Hybrid Retrieval (BM25 + Vector), Semantic Search, Agentic Workflows, LLM Fine-tuning & Evaluation, LangChain, Ollama, Gemini API\nCloud & Tools: AWS (S3), Cloudinary, Vercel, Git, Postman\nCS Fundamentals: DSA, OOP, Operating Systems, DBMS, Computer Networks`,
-  experience: `Frontend Developer Intern @ Uzence Design Studio (Feb 2026-March 2026)\n- Built 8+ production UI elements in React/TS\n- Created Storybook docs cutting effort by 35%\n- Ensured WCAG 2.1 AA compliance`,
+  experience: `Frontend Developer Intern @ Uzence Design Studio (Feb 2026-March 2026)\n- Built 8+ production UI elements in React/TS\n- Created Storybook docs cutting effort by 35%\n- Ensured WCAG 2.1 AA compliance\n\nMachine Learning Intern @ Planto.ai (Remote) (May 2025-Sep 2025)\n- Built LLM VS Code assistant with LangChain, Ollama, FastAPI\n- Built Pinecone RAG pipeline tested across 100+ queries\n- Contributed to LLM fine-tuning & evaluation`,
   education: `B.Tech IT @ IIIT Una (2023-Present) | CGPA: 7.41`,
   projects: `1. Teachmate: WebRTC + AI Tutor with RAG\n2. Repolens: Next.js + PostgreSQL Hybrid RAG\n3. FileMate: Full-stack file manager + Redis queue\n4. JobSniper: Autonomous Job Crawler & AI Auto-Apply`,
   achievements: `Competitive Programming:\n- CodeChef: 1501\n- Codeforces: 1421\n- LeetCode: 800+ problems solved`,
